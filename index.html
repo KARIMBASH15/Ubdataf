@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>سوبر ماركت والي | جودة فائقة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900;1000&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, onSnapshot, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+        
+        const firebaseConfig = {
+            apiKey: "AIzaSyCYbfxtsYacUYIMnPrrzp7M9PZ8GjCClQo",
+            authDomain: "wally-5ad67.firebaseapp.com",
+            projectId: "wally-5ad67",
+            storageBucket: "wally-5ad67.firebasestorage.app",
+            messagingSenderId: "83396722532",
+            appId: "1:83396722532:web:5a6f8a7d74d4b03d248471"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        
+        window.db = db;
+        window.firestore = { collection, addDoc, getDocs, doc, updateDoc, deleteDoc, onSnapshot, query, orderBy };
+    </script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#312e81',
+                        secondary: '#1e293b',
+                        accent: '#f59e0b',
+                        bgSoft: '#fdfdfe',
+                        borderLight: '#f1f5f9',
+                        success: '#10b981',
+                    },
+                    borderRadius: {
+                        '3xl': '1.5rem',
+                        '4xl': '2rem',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #fdfdfe;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+            font-size: 13px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        @media (min-width: 768px) {
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 20px;
+            }
+            body { font-size: 15px; }
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+        .reveal { animation: reveal 0.3s ease-out forwards; }
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .toast-in { animation: toastIn 0.3s ease-out forwards; }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translate(-50%, 20px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fade-in { animation: fade-in 0.5s ease-in-out; }
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up { animation: fade-in-up 0.7s ease-out; }
+        .line-clamp-2 {
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+        }
+        .hidden { display: none !important; }
+        .show { display: block !important; }
+        .opacity-0 { opacity: 0; }
+        .opacity-100 { opacity: 1; }
+        .pointer-events-none { pointer-events: none; }
+        .transform { transform: translateX(0); }
+        .translate-x-full { transform: translateX(100%); }
+        .-translate-x-full { transform: translateX(-100%); }
+        .scale-90 { transform: scale(0.9); }
+        .scale-95 { transform: scale(0.95); }
+        .scale-105 { transform: scale(1.05); }
+        .scale-110 { transform: scale(1.1); }
+        .transition-all { transition: all 0.3s ease; }
+        .transition-transform { transition: transform 0.3s ease; }
+        .transition-opacity { transition: opacity 0.3s ease; }
+        .active\:scale-90:active { transform: scale(0.9); }
+        .active\:scale-95:active { transform: scale(0.95); }
+        .group:hover .group-hover\:scale-105 { transform: scale(1.05); }
+        .group:hover .group-hover\:scale-110 { transform: scale(1.1); }
+        .group:hover .group-hover\:shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        .group:hover .group-hover\:text-primary { color: #312e81; }
+        .group:hover .group-hover\:bg-gray-50 { background-color: #f9fafb; }
+        .group:hover .group-hover\:bg-white\/40 { background-color: rgba(255, 255, 255, 0.4); }
+        .group:hover .group-hover\:opacity-100 { opacity: 1; }
+    </style>
+</head>
+<body>
+    <div id="root" class="flex flex-col min-h-screen relative overflow-x-hidden">
+        <!-- Header -->
+        <header class="sticky top-0 z-50 glass-header border-b border-borderLight">
+            <div class="container mx-auto px-3 py-2.5 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <button id="menuBtn" class="p-2.5 bg-primary rounded-xl text-white shadow-lg shadow-primary/20 active:scale-90 transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                        </button>
+                        <a href="#" onclick="showHome()" class="flex items-center gap-2 shrink-0">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2iEgbIBTVuZYPFt-DomkCWTStGDTqS6lzHK_2lgSUhA&s=10" alt="والي" class="h-9 w-auto object-contain">
+                            <span class="font-black text-primary text-lg hidden xs:block">والي</span>
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="searchBtn" class="p-2.5 bg-gray-50 text-primary border border-borderLight rounded-xl transition-all active:scale-90">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                        <button id="cartBtn" class="p-2.5 bg-accent text-white rounded-xl transition-all relative shadow-lg shadow-accent/20 active:scale-90">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                            </svg>
+                            <span id="cartBadge" class="absolute -top-1 -left-1 bg-primary text-white text-[9px] font-black w-4.5 h-4.5 rounded-full flex items-center justify-center border-2 border-white hidden">0</span>
+                        </button>
+                        <button id="ordersBtn" class="p-2.5 bg-white border border-borderLight text-primary rounded-xl hover:bg-gray-50">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <!-- Search Bar -->
+                <div id="searchBar" class="overflow-hidden transition-all duration-300 max-h-0 opacity-0">
+                    <div class="relative">
+                        <input type="text" id="searchInput" placeholder="ابحث عن منتج، قسم، أو عرض..." class="w-full bg-gray-50 border border-borderLight rounded-2xl py-3 px-4 pr-10 text-xs font-bold outline-none focus:border-primary transition-all">
+                        <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <button id="clearSearch" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 hidden">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Notification Bar -->
+        <div class="bg-primary text-white text-center py-2 text-xs sm:text-sm font-black overflow-hidden border-b border-white/10">
+            <div id="notificationText" class="animate-fade-in transition-all duration-500 flex items-center justify-center gap-2">
+                <span class="inline-block w-1.5 h-1.5 bg-accent rounded-full animate-pulse"></span>
+                <span>🎉 انتظرونا.. سوبر ماركت والي قريباً في خدمتكم!</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main id="mainContent" class="flex-grow">
+            <!-- Home Page -->
+            <div id="homePage" class="pb-24 bg-bgSoft">
+                <!-- Banner -->
+                <div class="relative w-full h-[250px] sm:h-[350px] md:h-[450px] lg:h-[500px] overflow-hidden group" id="bannerContainer">
+                    <!-- Default banner -->
+                    <div class="banner-slide active">
+                        <img src="https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&q=80&w=1200" alt="والي - قريباً الافتتاح" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end pb-12 px-6 md:px-20 text-white">
+                            <div class="inline-block bg-accent/90 text-white text-[10px] font-black px-3 py-1 rounded-lg w-fit mb-4 animate-bounce">قريباً جداً</div>
+                            <h2 class="text-2xl md:text-5xl lg:text-6xl font-black mb-3 drop-shadow-lg leading-tight animate-fade-in-up">والي - قريباً الافتتاح ✨</h2>
+                            <p class="text-xs md:text-xl lg:text-2xl opacity-90 max-w-2xl font-bold drop-shadow-md animate-fade-in-up">نستعد لاستقبالكم بأفضل المنتجات وأقل الأسعار.. انتظرونا!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categories -->
+                <section class="container mx-auto px-3 mt-8 md:mt-16">
+                    <div class="flex flex-col items-center mb-8 text-center px-4">
+                        <h3 class="text-xl md:text-3xl font-black text-primary mb-2">أقسامنا المميزة</h3>
+                        <div class="w-12 h-1 bg-accent rounded-full"></div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 md:grid-cols-6 md:gap-6" id="categoriesGrid">
+                        <!-- Categories will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Products Grid -->
+                <section class="container mx-auto px-3 mt-12 md:mt-24">
+                    <div class="flex items-end justify-between mb-8 px-1">
+                        <div>
+                            <span class="text-accent font-black text-[10px] uppercase tracking-widest mb-1 block" id="productsLabel">الأكثر طلباً</span>
+                            <h3 class="text-xl md:text-3xl font-black text-primary leading-none" id="productsTitle">وصل حديثاً</h3>
+                        </div>
+                        <a href="#" onclick="showOffers()" class="text-primary font-black text-[11px] md:text-sm hover:text-accent transition-colors flex items-center gap-1">
+                            شاهد الكل <span class="text-accent text-lg">←</span>
+                        </a>
+                    </div>
+                    <div class="product-grid" id="productsGrid">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Special Offer Section -->
+                <section class="container mx-auto px-3 mt-16 md:mt-24">
+                    <div class="bg-primary rounded-3xl p-6 md:p-12 shadow-xl relative overflow-hidden text-white">
+                        <div class="relative z-10">
+                            <h3 class="text-2xl md:text-4xl font-black mb-2">عروض حصرية ✨</h3>
+                            <p class="opacity-70 text-[11px] md:text-base max-w-[200px] md:max-w-md mb-6 font-medium">خصومات تصل إلى 40% على منتجات مختارة لفترة محدودة</p>
+                            <a href="#" onclick="showOffers()" class="inline-block bg-accent text-white px-6 py-2.5 rounded-xl font-black text-xs md:text-sm shadow-lg active:scale-95 transition-all">تصفح العروض</a>
+                        </div>
+                        <div class="absolute -top-10 -left-10 w-40 h-40 bg-white/5 rounded-full blur-2xl"></div>
+                        <div class="absolute -bottom-10 -right-10 w-60 h-60 bg-accent/10 rounded-full blur-3xl"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Category Page -->
+            <div id="categoryPage" class="pb-20 bg-bgSoft hidden">
+                <div class="relative h-32 md:h-56 bg-primary overflow-hidden">
+                    <img id="categoryImage" class="w-full h-full object-cover opacity-20 scale-110 blur-[2px]" alt="">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-4">
+                        <div class="text-accent mb-2">
+                            <span id="categoryIcon" class="text-4xl md:text-6xl">📦</span>
+                        </div>
+                        <h1 id="categoryTitle" class="text-2xl md:text-5xl font-black mb-2">القسم</h1>
+                        <div class="flex items-center text-[10px] md:text-sm bg-white/10 px-4 py-1.5 rounded-full backdrop-blur-md border border-white/20">
+                            <a href="#" onclick="showHome()" class="opacity-70 hover:opacity-100">الرئيسية</a>
+                            <svg class="w-3 h-3 mx-1 rotate-180 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                            <span id="categoryBreadcrumb" class="font-bold">القسم</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="container mx-auto px-3 mt-6">
+                    <div class="flex items-center justify-between mb-6 px-1">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                            </svg>
+                            <p class="text-gray-400 text-[10px] md:text-sm font-bold">
+                                متاح <span id="categoryProductCount" class="text-primary">0</span> منتج طازج
+                            </p>
+                        </div>
+                    </div>
+                    <div class="product-grid" id="categoryProductsGrid">
+                        <!-- Category products will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Details -->
+            <div id="productPage" class="bg-white min-h-screen pb-20 reveal hidden">
+                <div class="container mx-auto px-4 py-4">
+                    <div class="flex flex-col lg:flex-row gap-8">
+                        <div class="lg:w-1/2">
+                            <div class="bg-gray-50 rounded-[2.5rem] p-6 md:p-12 border border-borderLight flex items-center justify-center mb-4 relative overflow-hidden shadow-sm">
+                                <img id="productMainImage" class="w-full max-h-[300px] md:max-h-[500px] object-contain relative z-10" alt="">
+                                <div class="absolute top-4 left-4 z-20">
+                                    <button id="productFavoriteBtn" class="p-3 rounded-2xl shadow-xl transition-all bg-white text-gray-300">
+                                        <svg class="w-6 h-6 product-heart" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3" id="productThumbnails">
+                                <!-- Product thumbnails will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="lg:w-1/2">
+                            <h1 id="productTitle" class="text-xl md:text-3xl font-black text-secondary mb-4 leading-tight">منتج</h1>
+                            <div class="flex gap-4 mb-6">
+                                <span class="flex items-center gap-1.5 text-[10px] font-bold text-primary bg-primary/5 px-3 py-1.5 rounded-full">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    جودة مضمونة
+                                </span>
+                                <span class="flex items-center gap-1.5 text-[10px] font-bold text-gray-400 bg-gray-50 px-3 py-1.5 rounded-full">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    توصيل والي السريع
+                                </span>
+                            </div>
+                            <p id="productDescription" class="text-gray-500 text-xs md:text-sm leading-relaxed mb-8">وصف المنتج</p>
+                            <div class="bg-bgSoft rounded-3xl p-6 border border-borderLight space-y-6">
+                                <div class="flex items-baseline gap-2">
+                                    <span id="productPrice" class="text-3xl font-black text-primary">0 <small class="text-xs">ج.م</small></span>
+                                    <span id="productOldPrice" class="text-lg text-gray-300 line-through font-bold hidden">0 ج.م</span>
+                                </div>
+                                <div class="space-y-4">
+                                    <div id="weightSection">
+                                        <label class="text-[10px] font-black text-gray-400 uppercase mb-3 block">الحجم / الوزن</label>
+                                        <div class="flex flex-wrap gap-2" id="weightOptions"></div>
+                                    </div>
+                                    <div id="flavorSection">
+                                        <label class="text-[10px] font-black text-gray-400 uppercase mb-3 block">النكهة / النوع</label>
+                                        <div class="flex flex-wrap gap-2" id="flavorOptions"></div>
+                                    </div>
+                                </div>
+                                <button id="addToCartBtn" class="w-full bg-accent hover:bg-primary text-white py-4 rounded-2xl flex items-center justify-center gap-3 font-black text-sm transition-all shadow-xl shadow-accent/20 active:scale-95">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                                    </svg>
+                                    أضف للسلة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Offers Page -->
+            <div id="offersPage" class="pb-20 bg-background hidden">
+                <div class="bg-orange-500 text-white py-12 md:py-20 mb-12">
+                    <div class="container mx-auto px-4 text-center">
+                        <svg class="w-16 h-16 mx-auto mb-6 opacity-20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                        </svg>
+                        <h1 class="text-4xl md:text-6xl font-black mb-4">أقوى عروض الأسبوع</h1>
+                        <p class="text-white/80 font-bold max-w-xl mx-auto">وفر الكثير مع خصوماتنا الحصرية على المنتجات اليومية والطازجة. العروض مستمرة حتى نفاذ الكمية!</p>
+                    </div>
+                </div>
+                <div class="container mx-auto px-4">
+                    <div class="product-grid" id="offersGrid">
+                        <!-- Offers will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Favorites Page -->
+            <div id="favoritesPage" class="pb-20 bg-bgSoft min-h-screen hidden">
+                <div class="bg-white border-b border-borderLight py-8 mb-6 shadow-sm">
+                    <div class="container mx-auto px-4 text-center">
+                        <div class="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-100">
+                            <svg class="w-8 h-8 text-red-500 fill-current" viewBox="0 0 24 24">
+                                <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <h1 class="text-2xl font-black text-primary mb-2">قائمة مفضلاتك</h1>
+                        <p class="text-xs text-gray-400 font-bold">كل ما تحبه في مكان واحد</p>
+                    </div>
+                </div>
+                <div class="container mx-auto px-3">
+                    <div class="product-grid" id="favoritesGrid">
+                        <!-- Favorites will be loaded here -->
+                    </div>
+                    <div id="emptyFavorites" class="py-20 text-center opacity-30 flex flex-col items-center hidden">
+                        <svg class="w-20 h-20 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                        <p class="font-black text-sm">لم تضف أي منتجات للمفضلة بعد</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Page -->
+            <div id="ordersPage" class="pb-20 bg-bgSoft min-h-screen hidden">
+                <div class="bg-primary text-white py-10 mb-6 relative overflow-hidden">
+                    <div class="container mx-auto px-4 text-center relative z-10">
+                        <svg class="w-12 h-12 mx-auto mb-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <h1 class="text-2xl font-black mb-1">سجل طلباتك</h1>
+                        <p class="text-xs opacity-70 font-bold">تابع جميع مشترياتك السابقة من والي</p>
+                    </div>
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl"></div>
+                </div>
+                <div class="container mx-auto px-4 max-w-2xl">
+                    <div class="space-y-4" id="ordersList">
+                        <!-- Orders will be loaded here -->
+                    </div>
+                    <div id="emptyOrders" class="py-20 text-center opacity-30 flex flex-col items-center hidden">
+                        <svg class="w-20 h-20 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <p class="font-black text-sm">لا توجد طلبات سابقة في سجلك</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed top-0 right-0 h-full w-[80%] md:w-[320px] bg-white z-[70] shadow-2xl transition-transform duration-500 transform translate-x-full flex flex-col">
+            <div class="p-6 bg-primary text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <span class="font-black text-lg uppercase tracking-tight">سوبر ماركت والي</span>
+                </div>
+                <button id="closeSidebar" class="p-2 hover:bg-white/10 rounded-xl">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <nav class="flex-grow p-5 space-y-2">
+                <a href="#" onclick="showHome(); closeSidebar()" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 text-secondary font-bold transition-colors">
+                    <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    الرئيسية
+                </a>
+                <a href="#" onclick="showFavorites(); closeSidebar()" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 text-secondary font-bold transition-colors">
+                    <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                    المفضلات
+                </a>
+                <a href="#" onclick="showOrders(); closeSidebar()" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 text-secondary font-bold transition-colors">
+                    <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    سجل الطلبيات
+                </a>
+                <a href="#" onclick="showOffers(); closeSidebar()" class="flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-50 text-secondary font-bold transition-colors">
+                    <svg class="w-5 h-5 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                    </svg>
+                    أقوى العروض
+                </a>
+                <a href="admin.html" target="_blank" class="flex items-center gap-4 p-4 rounded-2xl bg-primary/5 hover:bg-primary/10 text-primary font-bold transition-colors border border-primary/10">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                    لوحة التحكم
+                </a>
+            </nav>
+            
+            <div class="p-6 border-t border-gray-100">
+                <p class="text-[10px] text-gray-300 text-center font-bold uppercase tracking-widest">Wali Market v2.0</p>
+            </div>
+        </aside>
+
+        <!-- Cart Drawer -->
+        <aside id="cartDrawer" class="fixed top-0 left-0 h-full w-[90%] md:w-[400px] bg-white z-[160] shadow-2xl transition-transform duration-500 transform -translate-x-full flex flex-col">
+            <div class="p-5 border-b border-gray-100 flex items-center justify-between bg-primary text-white">
+                <h2 class="text-lg font-black flex items-center gap-2">
+                    <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    سلة والي
+                </h2>
+                <button id="closeCart" class="p-2 hover:bg-white/10 rounded-xl">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="flex-grow overflow-y-auto p-4 space-y-3 no-scrollbar" id="cartItems">
+                <!-- Cart items will be loaded here -->
+            </div>
+            <div id="emptyCart" class="h-full flex flex-col items-center justify-center text-center py-20 opacity-30 hidden">
+                <svg class="w-16 h-16 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                </svg>
+                <p class="text-[11px] font-black">السلة تنتظر مشترياتك من والي</p>
+            </div>
+            <div id="cartFooter" class="p-5 bg-white border-t border-gray-100 space-y-4 hidden">
+                <div class="flex justify-between items-center px-1">
+                    <span class="text-[10px] font-black text-gray-400">إجمالي الطلب</span>
+                    <span id="cartTotal" class="text-xl font-black text-primary">0 ج.م</span>
+                </div>
+                <form id="checkoutForm" class="space-y-2">
+                    <input required type="text" id="customerName" placeholder="اسم العميل" class="w-full py-3 px-4 bg-gray-50 border border-borderLight rounded-xl text-[11px] font-bold outline-none focus:border-primary transition-all">
+                    <input required type="tel" id="customerPhone" placeholder="رقم الهاتف" class="w-full py-3 px-4 bg-gray-50 border border-borderLight rounded-xl text-[11px] font-bold outline-none focus:border-primary transition-all">
+                    <input required type="text" id="customerAddress" placeholder="العنوان بالتفصيل" class="w-full py-3 px-4 bg-gray-50 border border-borderLight rounded-xl text-[11px] font-bold outline-none focus:border-primary transition-all">
+                    <button type="submit" class="w-full bg-primary hover:bg-secondary text-white py-4 mt-2 rounded-xl font-black text-sm flex items-center justify-center gap-2 active:scale-95 shadow-lg shadow-primary/20">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                        </svg>
+                        اشترِ الآن
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Overlay -->
+        <div id="overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] transition-opacity duration-300 opacity-0 pointer-events-none"></div>
+
+        <!-- Success Modal -->
+        <div id="successModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 hidden">
+            <div class="absolute inset-0 bg-secondary/80 backdrop-blur-sm"></div>
+            <div class="bg-white rounded-[2.5rem] p-8 md:p-12 max-w-sm w-full relative z-10 text-center animate-fade-in shadow-2xl">
+                <button id="closeSuccess" class="absolute top-4 right-4 text-gray-300 hover:text-gray-500">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+                <div class="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-16 h-16 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-black text-secondary mb-4">تم استلام طلبك!</h3>
+                <p class="text-gray-500 font-bold leading-relaxed">
+                    شكراً لتسوقك من سوبر ماركت والي. سيتم التواصل معك خلال دقائق لتأكيد الطلب وتحديد موعد التوصيل فور الافتتاح.
+                </p>
+                <button id="continueShoppingBtn" class="mt-10 w-full bg-primary text-white py-4 rounded-2xl font-black shadow-lg shadow-primary/20 hover:scale-105 transition-transform">
+                    متابعة التصفح
+                </button>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[200] toast-in hidden">
+            <div class="bg-primary/95 text-white px-4 py-2 rounded-2xl shadow-2xl flex items-center gap-2 border border-white/10 backdrop-blur-md">
+                <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span id="toastMessage" class="text-[11px] font-black whitespace-nowrap">رسالة</span>
+            </div>
+        </div>
+
+        <!-- Loading overlay -->
+        <div id="loadingOverlay" class="fixed inset-0 z-[300] bg-black/50 backdrop-blur-sm flex items-center justify-center hidden">
+            <div class="bg-white rounded-2xl p-6 text-center">
+                <div class="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+                <p class="text-sm font-bold text-gray-800">جاري التحميل...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Firebase data
+        let categories = [];
+        let products = [];
+        let notifications = [];
+        let banners = [];
+        let orders = [];
+
+        // State
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        let currentPage = 'home';
+        let currentProduct = null;
+        let selectedWeight = null;
+        let selectedFlavor = null;
+        let searchTerm = '';
+        let currentCategoryId = null;
+
+        // Notification messages rotation
+        let notificationMessages = [];
+        let notificationIndex = 0;
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            showLoading();
+            loadDataFromFirebase().then(() => {
+                hideLoading();
+                loadNotificationMessages();
+                loadBanners();
+                loadCategories();
+                loadProducts();
+                updateCartBadge();
+                setupEventListeners();
+                startNotificationRotation();
+            }).catch(error => {
+                console.error('Error loading data:', error);
+                hideLoading();
+                loadDefaultData();
+                loadNotificationMessages();
+                loadCategories();
+                loadProducts();
+                updateCartBadge();
+                setupEventListeners();
+                startNotificationRotation();
+            });
+        });
+
+        // Firebase functions
+        async function loadDataFromFirebase() {
+            try {
+                // Load categories
+                const categoriesSnapshot = await window.firestore.getDocs(window.firestore.collection(window.db, 'categories'));
+                categories = categoriesSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                
+                // Load products
+                const productsSnapshot = await window.firestore.getDocs(window.firestore.collection(window.db, 'products'));
+                products = productsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                
+                // Load notifications
+                const notificationsSnapshot = await window.firestore.getDocs(window.firestore.collection(window.db, 'notifications'));
+                notifications = notificationsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                
+                // Load banners
+                const bannersSnapshot = await window.firestore.getDocs(window.firestore.collection(window.db, 'banners'));
+                banners = bannersSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+                // Load orders from localStorage for current user
+                orders = JSON.parse(localStorage.getItem('orders')) || [];
+                
+                console.log('Loaded data from Firebase:', { categories: categories.length, products: products.length, notifications: notifications.length, banners: banners.length });
+            } catch (error) {
+                console.error('Error loading data from Firebase:', error);
+                throw error;
+            }
+        }
+
+        function loadDefaultData() {
+            categories = [
+                { id: 'bulk', name: 'جملة الشهر', icon: '📦', image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=400' },
+                { id: 'ramadan', name: 'رمضان قريباً', icon: '🌙', image: 'https://images.unsplash.com/photo-1564507004663-b6dfb3c824d5?auto=format&fit=crop&q=80&w=400' },
+                { id: 'dairy', name: 'اللبان', icon: '🥛', image: 'https://images.unsplash.com/photo-1550583724-125581f350c5?auto=format&fit=crop&q=80&w=400' },
+                { id: 'cheese', name: 'اجبان', icon: '🧀', image: 'https://images.unsplash.com/photo-1486297678162-ad2a19b05844?auto=format&fit=crop&q=80&w=400' },
+                { id: 'drinks', name: 'مشروبات', icon: '🥤', image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&q=80&w=400' },
+                { id: 'frozen', name: 'مجمدات', icon: '❄️', image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&q=80&w=400' }
+            ];
+
+            products = [
+                {
+                    id: 'p1',
+                    name: 'حليب كامل الدسم المراعي 1 لتر',
+                    description: 'حليب بقري طازج 100%، غني بالكالسيوم والفيتامينات، مثالي للنمو الصحي وبناء العظام.',
+                    price: 45,
+                    oldPrice: 55,
+                    category: 'dairy',
+                    image: 'https://images.unsplash.com/photo-1563636619-e910009355dc?auto=format&fit=crop&q=80&w=600',
+                    images: [
+                        'https://images.unsplash.com/photo-1563636619-e910009355dc?auto=format&fit=crop&q=80&w=600',
+                        'https://images.unsplash.com/photo-1550583724-125581f350c5?auto=format&fit=crop&q=80&w=600',
+                        'https://images.unsplash.com/photo-1528750951163-f248a646ffcd?auto=format&fit=crop&q=80&w=600'
+                    ],
+                    weights: [
+                        { label: '500 مل', extraPrice: -15 },
+                        { label: '1 لتر', extraPrice: 0 },
+                        { label: '2 لتر', extraPrice: 40 }
+                    ],
+                    flavors: [
+                        { label: 'سادة', extraPrice: 0 },
+                        { label: 'فانيليا', extraPrice: 5 },
+                        { label: 'فراولة', extraPrice: 5 }
+                    ],
+                    featured: true
+                }
+            ];
+
+            notifications = [
+                {
+                    id: 'n1',
+                    text: '🎉 انتظرونا.. سوبر ماركت والي قريباً في خدمتكم!',
+                    type: 'promo',
+                    duration: 5,
+                    active: true,
+                    createdAt: new Date().toISOString()
+                }
+            ];
+
+            banners = [
+                {
+                    id: 'b1',
+                    title: 'والي - قريباً الافتتاح ✨',
+                    subtitle: 'نستعد لاستقبالكم بأفضل المنتجات وأقل الأسعار.. انتظرونا!',
+                    image: 'https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&q=80&w=1200',
+                    link: '#',
+                    active: true,
+                    createdAt: new Date().toISOString()
+                }
+            ];
+        }
+
+        function loadNotificationMessages() {
+            const activeNotifications = notifications.filter(n => n.active);
+            const defaultMessages = [
+                "🎉 انتظرونا.. سوبر ماركت والي قريباً في خدمتكم!",
+                "🚚 توصيل مجاني للطلبات فوق 500 جنيه عند الافتتاح",
+                "🧀 خصومات حصرية تصل إلى 40% لأول 100 عميل"
+            ];
+            notificationMessages = activeNotifications.length > 0 ? activeNotifications.map(n => n.text) : defaultMessages;
+        }
+
+        function loadBanners() {
+            const activeBanners = banners.filter(b => b.active);
+            const bannerContainer = document.getElementById('bannerContainer');
+            
+            if (activeBanners.length === 0) return;
+
+            // Use first active banner
+            const banner = activeBanners[0];
+            bannerContainer.innerHTML = `
+                <div class="banner-slide active">
+                    <img src="${banner.image}" alt="${banner.title}" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end pb-12 px-6 md:px-20 text-white">
+                        <div class="inline-block bg-accent/90 text-white text-[10px] font-black px-3 py-1 rounded-lg w-fit mb-4 animate-bounce">قريباً جداً</div>
+                        <h2 class="text-2xl md:text-5xl lg:text-6xl font-black mb-3 drop-shadow-lg leading-tight animate-fade-in-up">${banner.title}</h2>
+                        <p class="text-xs md:text-xl lg:text-2xl opacity-90 max-w-2xl font-bold drop-shadow-md animate-fade-in-up">${banner.subtitle || 'نستعد لاستقبالكم بأفضل المنتجات وأقل الأسعار.. انتظرونا!'}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function startNotificationRotation() {
+            if (notificationMessages.length === 0) return;
+            
+            setInterval(() => {
+                notificationIndex = (notificationIndex + 1) % notificationMessages.length;
+                document.getElementById('notificationText').innerHTML = `
+                    <span class="inline-block w-1.5 h-1.5 bg-accent rounded-full animate-pulse"></span>
+                    <span>${notificationMessages[notificationIndex]}</span>
+                `;
+            }, 4000);
+        }
+
+        function setupEventListeners() {
+            // Header buttons
+            document.getElementById('menuBtn').addEventListener('click', openSidebar);
+            document.getElementById('searchBtn').addEventListener('click', toggleSearch);
+            document.getElementById('cartBtn').addEventListener('click', openCart);
+            document.getElementById('ordersBtn').addEventListener('click', showOrders);
+
+            // Search
+            document.getElementById('searchInput').addEventListener('input', handleSearch);
+            document.getElementById('clearSearch').addEventListener('click', clearSearch);
+
+            // Sidebar
+            document.getElementById('closeSidebar').addEventListener('click', closeSidebar);
+
+            // Cart
+            document.getElementById('closeCart').addEventListener('click', closeCart);
+            document.getElementById('checkoutForm').addEventListener('submit', handleCheckout);
+
+            // Success modal
+            document.getElementById('closeSuccess').addEventListener('click', hideSuccessModal);
+            document.getElementById('continueShoppingBtn').addEventListener('click', hideSuccessModal);
+
+            // Overlay
+            document.getElementById('overlay').addEventListener('click', closeAll);
+        }
+
+        function loadCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            grid.innerHTML = categories.map(cat => `
+                <a href="#" onclick="showCategory('${cat.id}')" class="flex flex-col items-center group">
+                    <div class="w-full aspect-square bg-white rounded-2xl shadow-sm border overflow-hidden relative mb-2 group-hover:shadow-md transition-all duration-300 ${cat.id === 'ramadan' ? 'border-accent ring-2 ring-accent/20' : 'border-borderLight'}">
+                        <img src="${cat.image}" alt="${cat.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        ${cat.id === 'ramadan' ? '<div class="absolute top-1 right-1 bg-accent text-white text-[7px] px-1 rounded font-black">قريباً</div>' : ''}
+                        <div class="absolute inset-0 bg-black/5 group-hover:bg-black/0 transition-colors"></div>
+                    </div>
+                    <span class="text-[10px] md:text-sm font-black text-secondary group-hover:text-primary transition-colors text-center">${cat.name}</span>
+                </a>
+            `).join('');
+        }
+
+        function loadProducts() {
+            const filteredProducts = searchTerm 
+                ? products.filter(p => p.name.toLowerCase().includes(searchTerm.toLowerCase()) || p.description.toLowerCase().includes(searchTerm.toLowerCase()))
+                : products.filter(p => p.featured);
+            
+            const grid = document.getElementById('productsGrid');
+            if (filteredProducts.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-20 text-center opacity-30 flex flex-col items-center">
+                        <svg class="w-16 h-16 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <p class="font-black text-sm">عذراً، لم نجد نتائج مطابقة لبحثك</p>
+                    </div>
+                `;
+            } else {
+                grid.innerHTML = filteredProducts.map(product => createProductCard(product)).join('');
+            }
+        }
+
+        function createProductCard(product) {
+            const isFavorite = favorites.includes(product.id);
+            const discount = product.oldPrice ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100) : 0;
+            
+            return `
+                <div class="reveal group relative bg-white rounded-2xl border border-borderLight shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07)] hover:shadow-xl transition-all duration-300 flex flex-col h-full overflow-hidden">
+                    <button onclick="toggleFavorite('${product.id}')" class="absolute top-2 left-2 z-10 p-1.5 rounded-xl transition-all ${isFavorite ? 'bg-red-50 text-red-500 shadow-sm' : 'bg-white/90 text-gray-300'}">
+                        <svg class="w-4 h-4 ${isFavorite ? 'fill-current' : ''}" viewBox="0 0 24 24" ${isFavorite ? 'fill="currentColor"' : 'fill="none" stroke="currentColor"'}>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </button>
+                    <a href="#" onclick="showProduct('${product.id}')" class="block relative aspect-[4/5] overflow-hidden bg-gray-50">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        ${product.oldPrice ? `<div class="absolute top-2 right-2 bg-accent text-white text-[9px] font-black px-2 py-0.5 rounded-lg shadow-md">-${discount}%</div>` : ''}
+                    </a>
+                    <div class="p-2.5 md:p-4 flex flex-col flex-grow">
+                        <a href="#" onclick="showProduct('${product.id}')" class="text-[11px] md:text-sm font-bold text-secondary mb-1.5 line-clamp-2 min-h-[32px] leading-tight hover:text-primary transition-colors">
+                            ${product.name}
+                        </a>
+                        <div class="mt-auto">
+                            <div class="flex flex-col mb-2.5">
+                                <div class="flex items-baseline gap-0.5">
+                                    <span class="text-primary font-black text-sm md:text-xl">${product.price}</span>
+                                    <span class="text-[8px] md:text-[10px] font-bold text-gray-400">ج.م</span>
+                                </div>
+                                ${product.oldPrice ? `<span class="text-gray-300 text-[9px] md:text-xs line-through">${product.oldPrice} ج.م</span>` : ''}
+                            </div>
+                            <div class="flex gap-1.5">
+                                <a href="#" onclick="showProduct('${product.id}')" class="flex-[4] bg-primary hover:bg-secondary text-white py-2 rounded-xl flex items-center justify-center gap-1.5 text-[10px] md:text-xs font-black transition-all shadow-md active:scale-95">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                                    </svg>
+                                    <span>شراء</span>
+                                </a>
+                                <a href="#" onclick="showProduct('${product.id}')" class="flex-1 bg-gray-50 hover:bg-primary/5 text-gray-400 hover:text-primary rounded-xl flex items-center justify-center transition-all border border-borderLight">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showHome() {
+            currentPage = 'home';
+            hideAllPages();
+            document.getElementById('homePage').classList.remove('hidden');
+            updateProductsSection();
+        }
+
+        function updateProductsSection() {
+            const productsLabel = document.getElementById('productsLabel');
+            const productsTitle = document.getElementById('productsTitle');
+            
+            if (searchTerm) {
+                productsLabel.textContent = 'نتائج البحث';
+                productsTitle.textContent = `نتائج لـ "${searchTerm}"`;
+            } else {
+                productsLabel.textContent = 'الأكثر طلباً';
+                productsTitle.textContent = 'وصل حديثاً';
+            }
+            
+            loadProducts();
+        }
+
+        function showCategory(categoryId) {
+            const category = categories.find(c => c.id === categoryId);
+            if (!category) return;
+
+            currentPage = 'category';
+            currentCategoryId = categoryId;
+            hideAllPages();
+            
+            document.getElementById('categoryImage').src = category.image;
+            document.getElementById('categoryIcon').textContent = category.icon;
+            document.getElementById('categoryTitle').textContent = category.name;
+            document.getElementById('categoryBreadcrumb').textContent = category.name;
+            
+            const categoryProducts = products.filter(p => p.category === categoryId);
+            document.getElementById('categoryProductCount').textContent = categoryProducts.length;
+            
+            const grid = document.getElementById('categoryProductsGrid');
+            if (categoryProducts.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-20 text-center flex flex-col items-center gap-4 opacity-30">
+                        <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                        </svg>
+                        <p class="text-xs font-black">لا توجد منتجات حالياً في هذا القسم.</p>
+                    </div>
+                `;
+            } else {
+                grid.innerHTML = categoryProducts.map(product => createProductCard(product)).join('');
+            }
+            
+            document.getElementById('categoryPage').classList.remove('hidden');
+        }
+
+        function showProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            currentProduct = product;
+            selectedWeight = product.weights[0];
+            selectedFlavor = product.flavors[0];
+
+            currentPage = 'product';
+            hideAllPages();
+            
+            document.getElementById('productTitle').textContent = product.name;
+            document.getElementById('productDescription').textContent = product.description;
+            document.getElementById('productMainImage').src = product.image;
+            
+            // Update favorite button
+            const favoriteBtn = document.getElementById('productFavoriteBtn');
+            const isFavorite = favorites.includes(product.id);
+            favoriteBtn.className = `p-3 rounded-2xl shadow-xl transition-all ${isFavorite ? 'bg-red-50 text-red-500' : 'bg-white text-gray-300'}`;
+            favoriteBtn.onclick = () => toggleFavorite(product.id);
+            
+            const heart = favoriteBtn.querySelector('.product-heart');
+            heart.setAttribute('fill', isFavorite ? 'currentColor' : 'none');
+            heart.setAttribute('stroke', 'currentColor');
+
+            // Load thumbnails
+            const thumbnailsContainer = document.getElementById('productThumbnails');
+            thumbnailsContainer.innerHTML = product.images.slice(0, 3).map((img, i) => `
+                <button onclick="changeProductImage('${img}')" class="aspect-square rounded-2xl overflow-hidden border-2 p-0.5 bg-white ${product.image === img ? 'border-primary' : 'border-gray-50'}">
+                    <img src="${img}" class="w-full h-full object-cover rounded-[14px]" alt="">
+                </button>
+            `).join('');
+
+            // Load weight options
+            const weightContainer = document.getElementById('weightOptions');
+            weightContainer.innerHTML = product.weights.map((w, i) => `
+                <button onclick="selectWeight(${i})" class="px-4 py-2 rounded-xl text-xs font-black border-2 transition-all ${i === 0 ? 'bg-primary border-primary text-white' : 'bg-white border-borderLight text-gray-500'}" data-weight="${i}">
+                    ${w.label}
+                </button>
+            `).join('');
+
+            // Load flavor options
+            const flavorContainer = document.getElementById('flavorOptions');
+            flavorContainer.innerHTML = product.flavors.map((f, i) => `
+                <button onclick="selectFlavor(${i})" class="px-4 py-2 rounded-xl text-xs font-black border-2 transition-all ${i === 0 ? 'bg-primary border-primary text-white' : 'bg-white border-borderLight text-gray-500'}" data-flavor="${i}">
+                    ${f.label}
+                </button>
+            `).join('');
+
+            updateProductPrice();
+            document.getElementById('addToCartBtn').onclick = addToCart;
+            document.getElementById('productPage').classList.remove('hidden');
+        }
+
+        function changeProductImage(src) {
+            document.getElementById('productMainImage').src = src;
+            // Update thumbnail selection
+            document.querySelectorAll('#productThumbnails button').forEach(btn => {
+                const img = btn.querySelector('img');
+                btn.className = `aspect-square rounded-2xl overflow-hidden border-2 p-0.5 bg-white ${img.src === src ? 'border-primary' : 'border-gray-50'}`;
+            });
+        }
+
+        function selectWeight(index) {
+            selectedWeight = currentProduct.weights[index];
+            // Update button styles
+            document.querySelectorAll('[data-weight]').forEach(btn => {
+                btn.className = btn.getAttribute('data-weight') == index 
+                    ? 'px-4 py-2 rounded-xl text-xs font-black border-2 transition-all bg-primary border-primary text-white'
+                    : 'px-4 py-2 rounded-xl text-xs font-black border-2 transition-all bg-white border-borderLight text-gray-500';
+            });
+            updateProductPrice();
+        }
+
+        function selectFlavor(index) {
+            selectedFlavor = currentProduct.flavors[index];
+            // Update button styles
+            document.querySelectorAll('[data-flavor]').forEach(btn => {
+                btn.className = btn.getAttribute('data-flavor') == index 
+                    ? 'px-4 py-2 rounded-xl text-xs font-black border-2 transition-all bg-primary border-primary text-white'
+                    : 'px-4 py-2 rounded-xl text-xs font-black border-2 transition-all bg-white border-borderLight text-gray-500';
+            });
+            updateProductPrice();
+        }
+
+        function updateProductPrice() {
+            const currentPrice = currentProduct.price + (selectedWeight?.extraPrice || 0) + (selectedFlavor?.extraPrice || 0);
+            const currentOldPrice = currentProduct.oldPrice ? currentProduct.oldPrice + (selectedWeight?.extraPrice || 0) + (selectedFlavor?.extraPrice || 0) : null;
+            
+            document.getElementById('productPrice').innerHTML = `${currentPrice} <small class="text-xs">ج.م</small>`;
+            
+            const oldPriceEl = document.getElementById('productOldPrice');
+            if (currentOldPrice) {
+                oldPriceEl.textContent = `${currentOldPrice} ج.م`;
+                oldPriceEl.classList.remove('hidden');
+            } else {
+                oldPriceEl.classList.add('hidden');
+            }
+        }
+
+        function showOffers() {
+            currentPage = 'offers';
+            hideAllPages();
+            
+            const discountedProducts = products.filter(p => p.oldPrice);
+            const grid = document.getElementById('offersGrid');
+            grid.innerHTML = discountedProducts.map(product => createProductCard(product)).join('');
+            
+            document.getElementById('offersPage').classList.remove('hidden');
+        }
+
+        function showFavorites() {
+            currentPage = 'favorites';
+            hideAllPages();
+            
+            const favoriteProducts = products.filter(p => favorites.includes(p.id));
+            const grid = document.getElementById('favoritesGrid');
+            const empty = document.getElementById('emptyFavorites');
+            
+            if (favoriteProducts.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+            } else {
+                empty.classList.add('hidden');
+                grid.innerHTML = favoriteProducts.map(product => createProductCard(product)).join('');
+            }
+            
+            document.getElementById('favoritesPage').classList.remove('hidden');
+        }
+
+        function showOrders() {
+            currentPage = 'orders';
+            hideAllPages();
+            
+            const ordersList = document.getElementById('ordersList');
+            const empty = document.getElementById('emptyOrders');
+            
+            if (orders.length === 0) {
+                ordersList.innerHTML = '';
+                empty.classList.remove('hidden');
+            } else {
+                empty.classList.add('hidden');
+                ordersList.innerHTML = orders.map(order => `
+                    <div class="bg-white rounded-3xl p-5 border border-borderLight shadow-sm reveal">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <div class="text-[10px] font-black text-gray-300 uppercase mb-1">ID: #${order.id}</div>
+                                <div class="text-sm font-black text-primary flex items-center gap-2">
+                                    <svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    تم الطلب بنجاح
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[10px] font-bold text-gray-400">${order.date}</div>
+                                <div class="text-lg font-black text-accent">${order.total} ج.م</div>
+                            </div>
+                        </div>
+                        <div class="border-t border-dashed border-gray-100 py-4 my-2">
+                            <div class="flex items-center gap-2 text-xs font-bold text-gray-500 mb-3">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                                </svg>
+                                محتويات الطلب:
+                            </div>
+                            <div class="space-y-2">
+                                ${order.items.map(item => `
+                                    <div class="flex justify-between text-[11px] font-bold">
+                                        <span class="text-secondary truncate max-w-[70%]">${item.product.name}</span>
+                                        <span class="text-primary">${item.price} ج.م</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="shareOrder('${order.id}')" class="flex-1 bg-gray-50 hover:bg-success hover:text-white text-success py-3 rounded-2xl font-black text-[11px] flex items-center justify-center gap-2 transition-all border border-success/10">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"></path>
+                                </svg>
+                                مشاركة الفاتورة
+                            </button>
+                            <button onclick="reorderItems('${order.id}')" class="flex-1 bg-primary text-white py-3 rounded-2xl font-black text-[11px] flex items-center justify-center gap-2 transition-all shadow-md active:scale-95">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                </svg>
+                                إعادة الطلب
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            document.getElementById('ordersPage').classList.remove('hidden');
+        }
+
+        function hideAllPages() {
+            document.querySelectorAll('[id$="Page"]').forEach(page => {
+                page.classList.add('hidden');
+            });
+        }
+
+        function toggleSearch() {
+            const searchBar = document.getElementById('searchBar');
+            const searchBtn = document.getElementById('searchBtn');
+            const isActive = searchBar.classList.contains('max-h-16');
+            
+            if (isActive) {
+                searchBar.classList.remove('max-h-16', 'opacity-100');
+                searchBar.classList.add('max-h-0', 'opacity-0');
+                searchBtn.className = 'p-2.5 bg-gray-50 text-primary border border-borderLight rounded-xl transition-all active:scale-90';
+            } else {
+                searchBar.classList.remove('max-h-0', 'opacity-0');
+                searchBar.classList.add('max-h-16', 'opacity-100');
+                searchBtn.className = 'p-2.5 bg-primary text-white rounded-xl transition-all active:scale-90';
+                setTimeout(() => document.getElementById('searchInput').focus(), 300);
+            }
+        }
+
+        function handleSearch(e) {
+            const val = e.target.value;
+            searchTerm = val;
+            
+            // Show/hide clear button
+            const clearBtn = document.getElementById('clearSearch');
+            if (val.length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+            
+            // Navigate to home if searching from another page
+            if (currentPage !== 'home' && val.length > 0) {
+                showHome();
+            } else if (currentPage === 'home') {
+                updateProductsSection();
+            }
+        }
+
+        function clearSearch() {
+            searchTerm = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearch').classList.add('hidden');
+            
+            if (currentPage === 'home') {
+                updateProductsSection();
+            }
+            
+            toggleSearch(); // Close search bar
+        }
+
+        function toggleFavorite(productId) {
+            const index = favorites.indexOf(productId);
+            if (index === -1) {
+                favorites.push(productId);
+                showToast('تمت الإضافة للمفضلة ❤️');
+            } else {
+                favorites.splice(index, 1);
+            }
+            
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            
+            // Update current page display
+            if (currentPage === 'home') {
+                loadProducts();
+            } else if (currentPage === 'category') {
+                // Reload category products
+                const categoryProducts = products.filter(p => p.category === currentCategoryId);
+                document.getElementById('categoryProductsGrid').innerHTML = categoryProducts.map(product => createProductCard(product)).join('');
+            } else if (currentPage === 'favorites') {
+                showFavorites();
+            } else if (currentPage === 'offers') {
+                showOffers();
+            } else if (currentPage === 'product') {
+                // Update favorite button in product page
+                const favoriteBtn = document.getElementById('productFavoriteBtn');
+                const isFavorite = favorites.includes(productId);
+                favoriteBtn.className = `p-3 rounded-2xl shadow-xl transition-all ${isFavorite ? 'bg-red-50 text-red-500' : 'bg-white text-gray-300'}`;
+                
+                const heart = favoriteBtn.querySelector('.product-heart');
+                heart.setAttribute('fill', isFavorite ? 'currentColor' : 'none');
+            }
+        }
+
+        function addToCart() {
+            if (!currentProduct) return;
+            
+            const cartItem = {
+                cartId: Date.now(),
+                product: currentProduct,
+                weight: selectedWeight.label,
+                flavor: selectedFlavor.label,
+                price: currentProduct.price + (selectedWeight?.extraPrice || 0) + (selectedFlavor?.extraPrice || 0)
+            };
+            
+            cart.push(cartItem);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartBadge();
+            showToast('تمت الإضافة للسلة بنجاح ✨');
+        }
+
+        function updateCartBadge() {
+            const badge = document.getElementById('cartBadge');
+            if (cart.length > 0) {
+                badge.textContent = cart.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function openSidebar() {
+            document.getElementById('sidebar').style.transform = 'translateX(0)';
+            document.getElementById('overlay').classList.remove('pointer-events-none', 'opacity-0');
+            document.getElementById('overlay').classList.add('opacity-100');
+        }
+
+        function closeSidebar() {
+            document.getElementById('sidebar').style.transform = 'translateX(100%)';
+            document.getElementById('overlay').classList.add('pointer-events-none', 'opacity-0');
+            document.getElementById('overlay').classList.remove('opacity-100');
+        }
+
+        function openCart() {
+            updateCartDisplay();
+            document.getElementById('cartDrawer').style.transform = 'translateX(0)';
+            document.getElementById('overlay').classList.remove('pointer-events-none', 'opacity-0');
+            document.getElementById('overlay').classList.add('opacity-100');
+        }
+
+        function closeCart() {
+            document.getElementById('cartDrawer').style.transform = 'translateX(-100%)';
+            document.getElementById('overlay').classList.add('pointer-events-none', 'opacity-0');
+            document.getElementById('overlay').classList.remove('opacity-100');
+        }
+
+        function updateCartDisplay() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const emptyCart = document.getElementById('emptyCart');
+            const cartFooter = document.getElementById('cartFooter');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '';
+                emptyCart.classList.remove('hidden');
+                cartFooter.classList.add('hidden');
+            } else {
+                emptyCart.classList.add('hidden');
+                cartFooter.classList.remove('hidden');
+                
+                cartItemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex gap-3 p-3 bg-gray-50 rounded-2xl border border-borderLight shadow-sm">
+                        <div class="w-14 h-14 bg-white rounded-xl border border-borderLight overflow-hidden shrink-0">
+                            <img src="${item.product.image}" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-grow min-w-0">
+                            <h4 class="text-[10px] font-black text-secondary truncate">${item.product.name}</h4>
+                            <div class="flex gap-2 text-[8px] my-1 font-bold text-gray-400">
+                                <span class="bg-white px-1.5 py-0.5 rounded-lg">الوزن: ${item.weight}</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="font-black text-primary text-xs">${item.price} ج.م</span>
+                                <button onclick="removeFromCart(${item.cartId})" class="text-red-300 hover:text-red-500 p-1">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                const total = cart.reduce((sum, item) => sum + item.price, 0);
+                document.getElementById('cartTotal').textContent = `${total} ج.م`;
+            }
+        }
+
+        function removeFromCart(cartId) {
+            cart = cart.filter(item => item.cartId !== cartId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartBadge();
+            updateCartDisplay();
+        }
+
+        async function handleCheckout(e) {
+            e.preventDefault();
+            if (cart.length === 0) return;
+            
+            const formData = new FormData(e.target);
+            const customerData = {
+                name: formData.get('customerName') || document.getElementById('customerName').value,
+                phone: formData.get('customerPhone') || document.getElementById('customerPhone').value,
+                address: formData.get('customerAddress') || document.getElementById('customerAddress').value
+            };
+            
+            const order = {
+                id: Math.random().toString(36).substr(2, 6).toUpperCase(),
+                date: new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }),
+                items: [...cart],
+                total: cart.reduce((sum, item) => sum + item.price, 0),
+                customer: customerData
+            };
+            
+            try {
+                showLoading();
+                
+                // Save order to Firebase
+                await window.firestore.addDoc(window.firestore.collection(window.db, 'orders'), order);
+                
+                // Save order locally for this user
+                orders.unshift(order);
+                localStorage.setItem('orders', JSON.stringify(orders));
+                
+                // Clear cart
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                hideLoading();
+                updateCartBadge();
+                closeCart();
+                showSuccessModal();
+                
+                // Clear form
+                document.getElementById('checkoutForm').reset();
+            } catch (error) {
+                console.error('Error saving order:', error);
+                hideLoading();
+                showToast('حدث خطأ أثناء حفظ الطلب');
+                
+                // Save locally as fallback
+                orders.unshift(order);
+                localStorage.setItem('orders', JSON.stringify(orders));
+                cart = [];
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartBadge();
+                closeCart();
+                showSuccessModal();
+                document.getElementById('checkoutForm').reset();
+            }
+        }
+
+        function shareOrder(orderId) {
+            const order = orders.find(o => o.id === orderId);
+            if (!order) return;
+            
+            const items = order.items.map(item => `- ${item.product.name} [${item.weight}]`).join('%0A');
+            const text = `تفاصيل طلبي من سوبر ماركت والي 🛒:%0Aرقم الطلب: ${order.id}%0Aالتاريخ: ${order.date}%0A%0Aالمنتجات:%0A${items}%0A%0Aالإجمالي: ${order.total} ج.م`;
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+
+        function reorderItems(orderId) {
+            const order = orders.find(o => o.id === orderId);
+            if (!order) return;
+            
+            const itemsWithNewIds = order.items.map((item, index) => ({
+                ...item,
+                cartId: Date.now() + index
+            }));
+            
+            cart.push(...itemsWithNewIds);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartBadge();
+            showToast('تمت إضافة محتويات الطلب للسلة 🛍️');
+        }
+
+        function showSuccessModal() {
+            document.getElementById('successModal').classList.remove('hidden');
+        }
+
+        function hideSuccessModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            showHome();
+        }
+
+        function closeAll() {
+            closeSidebar();
+            closeCart();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.remove('hidden');
+            
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 1000);
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.remove('hidden');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
